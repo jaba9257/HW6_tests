@@ -1,6 +1,5 @@
 import os
 import shutil
-import socket
 import subprocess
 import time
 from pathlib import Path
@@ -11,14 +10,14 @@ import pytest
 from ru.hse.client.Client import Client
 
 
-def _wait_port(process, log_path: Path, timeout_s: float = 12.0) -> None:
+def _wait_for_server(process, log_path: Path, timeout_s: float = 12.0) -> None:
     deadline = time.monotonic() + timeout_s
     while process.poll() is None and time.monotonic() < deadline:
-        try:
-            with socket.create_connection(("127.0.0.1", 7000), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
+        log = log_path.read_text(encoding="utf-8", errors="replace")
+        # The Java server prints this only after registering all HTTP routes.
+        if "Server is running on http://localhost:7000" in log:
+            return
+        time.sleep(0.1)
     log = log_path.read_text(encoding="utf-8", errors="replace")
     raise RuntimeError(f"Server did not start on 127.0.0.1:7000\n{log}")
 
@@ -50,7 +49,7 @@ class TestServerClientSystem:
             ) as process,
         ):
             try:
-                _wait_port(process, log_path)
+                _wait_for_server(process, log_path)
                 yield
             finally:
                 if process.poll() is None and process.stdin is not None:

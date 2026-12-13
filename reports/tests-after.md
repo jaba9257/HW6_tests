@@ -16,7 +16,7 @@ black 25.12.0, flake8 7.3.0, flake8-cognitive-complexity 0.1.0, cognitive-comple
 Код возврата `3`.
 
 ~~~~text
-tests\ru\hse\client\TestServerClientSystem.py:27: unused method 'server_for_tests' (60% confidence)
+tests\ru\hse\client\TestServerClientSystem.py:26: unused method 'server_for_tests' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:24: unused attribute 'return_value' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:47: unused attribute 'return_value' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:91: unused attribute 'return_value' (60% confidence)
@@ -114,34 +114,44 @@ tests\ru\hse\client\TestServerlessClientIntegrationData.py:610: unused attribute
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.16
-Run started:2026-12-13 14:57:38.778826+00:00
+Run started:2026-12-13 17:50:19.063863+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
-   Location: tests\ru\hse\client\TestServerClientSystem.py:4:0
-3	import socket
-4	import subprocess
-5	import time
+   Location: tests\ru\hse\client\TestServerClientSystem.py:3:0
+2	import shutil
+3	import subprocess
+4	import time
 
 --------------------------------------------------
 >> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:43:12
-42	            log_path.open("wb") as log,
-43	            subprocess.Popen(
-44	                [java, "-jar", str(jar_path)],
-45	                cwd=runtime_dir,
-46	                stdin=subprocess.PIPE,
-47	                stdout=log,
-48	                stderr=subprocess.STDOUT,
-49	                text=True,
-50	            ) as process,
-51	        ):
+   Location: tests\ru\hse\client\TestServerClientSystem.py:42:12
+41	            log_path.open("wb") as log,
+42	            subprocess.Popen(
+43	                [java, "-jar", str(jar_path)],
+44	                cwd=runtime_dir,
+45	                stdin=subprocess.PIPE,
+46	                stdout=log,
+47	                stderr=subprocess.STDOUT,
+48	                text=True,
+49	            ) as process,
+50	        ):
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests\ru\hse\client\TestServerClientSystem.py:71:8
+70
+71	        assert account is not None
+72	        assert account.active_session is not None
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -149,9 +159,9 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:72:8
-71	
-72	        assert account is not None
-73	        assert account.active_session is not None
+71	        assert account is not None
+72	        assert account.active_session is not None
+73	        assert self.client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -159,19 +169,19 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:73:8
-72	        assert account is not None
-73	        assert account.active_session is not None
-74	        assert self.client.logout(account)
+72	        assert account.active_session is not None
+73	        assert self.client.logout(account)
+74
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:74:8
-73	        assert account.active_session is not None
-74	        assert self.client.logout(account)
-75	
+   Location: tests\ru\hse\client\TestServerClientSystem.py:78:8
+77	        account = self.client.register(login, "somePassword")
+78	        assert account is not None
+79	        assert self.client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -179,19 +189,19 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:79:8
-78	        account = self.client.register(login, "somePassword")
-79	        assert account is not None
-80	        assert self.client.logout(account)
+78	        assert account is not None
+79	        assert self.client.logout(account)
+80
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:80:8
-79	        assert account is not None
-80	        assert self.client.logout(account)
-81	
+   Location: tests\ru\hse\client\TestServerClientSystem.py:83:8
+82
+83	        assert account is not None
+84	        assert account.active_session is not None
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -199,9 +209,9 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:84:8
-83	
-84	        assert account is not None
-85	        assert account.active_session is not None
+83	        assert account is not None
+84	        assert account.active_session is not None
+85	        assert self.client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -209,18 +219,8 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:85:8
-84	        assert account is not None
-85	        assert account.active_session is not None
-86	        assert self.client.logout(account)
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:86:8
-85	        assert account.active_session is not None
-86	        assert self.client.logout(account)
+84	        assert account.active_session is not None
+85	        assert self.client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -262,7 +262,7 @@ Test results:
 37	        assert (
 38	            len(account_manager.get_exceptions()) == 0
 39	        ), "Exceptions should be empty after successful login"
-40	
+40
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'wrongPassword'
@@ -272,7 +272,7 @@ Test results:
    Location: tests\ru\hse\client\TestServerlessAccountManagerAuth.py:44:29
 43	        correct_login = "user"
 44	        incorrect_password = "wrongPassword"  # Исправлено: должно отличаться от корректного пароля в коде Java (в оригинале оба были somePassword)
-45	
+45
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -296,7 +296,7 @@ Test results:
 67	        assert (
 68	            len(exceptions) == 1
 69	        ), "AccountManager contains 0 or >1 exceptions after incorrect credentials login"
-70	
+70
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -388,7 +388,7 @@ Test results:
 114	        assert (
 115	            exc.response.code == OperationResponse.ALREADY_LOGGED
 116	        ), "Неверный код ошибки ALREADY_LOGGED"
-117	
+117
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -458,7 +458,7 @@ Test results:
 154	        assert (
 155	            exc.response.code == OperationResponse.ALREADY_LOGGED
 156	        ), "Response code is not ALREADY LOGGED after already logged state from local cache for login"
-157	
+157
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -492,7 +492,7 @@ Test results:
 184	        assert (
 185	            len(account_manager.get_exceptions()) == 0
 186	        ), "Exceptions happens during succeed call of logout on correct state and credentials"
-187	
+187
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -562,7 +562,7 @@ Test results:
 223	        assert (
 224	            exc.response.code == OperationResponse.NOT_LOGGED
 225	        ), "Response code is not NOT LOGGED not_logged code from remote server during logout"
-226	
+226
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -632,7 +632,7 @@ Test results:
 263	        assert (
 264	            exc.response.code == OperationResponse.NOT_LOGGED
 265	        ), "Response code is not NOT LOGGED for logout call with no account in cache"
-266	
+266
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -680,7 +680,7 @@ Test results:
 284	        assert (
 285	            exc.response.body is None
 286	        ), "Exception response body is not null after account manager init with first null argument"
-287	
+287
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -728,7 +728,7 @@ Test results:
 304	        assert (
 305	            exc.response.body is None
 306	        ), "Exception response body is not null after account manager init with second null argument"
-307	
+307
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -776,7 +776,7 @@ Test results:
 324	        assert (
 325	            exc.response.body is None
 326	        ), "Exception response body is not null after account manager init with both null arguments"
-327	
+327
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -836,7 +836,7 @@ Test results:
 353	        assert (
 354	            exc.response.body is None
 355	        ), "Exception response body is not null after login call with first null argument"
-356	
+356
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -896,7 +896,7 @@ Test results:
 379	        assert (
 380	            exc.response.body is None
 381	        ), "Exception response body is not null after login call with second null argument"
-382	
+382
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -956,7 +956,7 @@ Test results:
 405	        assert (
 406	            exc.response.body is None
 407	        ), "Exception response body is not null after logout call with null argument"
-408	
+408
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1059,7 +1059,7 @@ Test results:
    Location: tests\ru\hse\client\TestServerlessAccountModuleData.py:33:8
 32	        ), "Error code incorrect during deposit"
 33	        assert response.body is None, "Body should be null for connection error"
-34	
+34
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1117,7 +1117,7 @@ Test results:
 67	        assert math.isclose(
 68	            response.body, delta_correct, rel_tol=1e-3
 69	        ), "Returned balance after correct deposit is not equal to value added by deposit"
-70	
+70
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1153,7 +1153,7 @@ Test results:
 105	        assert (
 106	            response.body is None
 107	        ), f"Reponse data field is not null for server code where it needs to be so({code_message})"
-108	
+108
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1189,7 +1189,7 @@ Test results:
 127	        assert (
 128	            response.body is None
 129	        ), "Response code is not null for withdraw on not connected account"
-130	
+130
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1223,7 +1223,7 @@ Test results:
 156	        assert math.isclose(
 157	            response.body, init_balance, rel_tol=1e-3
 158	        ), "Response data is not a start balance for NO_MONEY on too-much withdraw"
-159	
+159
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1281,7 +1281,7 @@ Test results:
 198	        assert math.isclose(
 199	            response.body, delta_correct_deposit - delta_correct_withdraw, rel_tol=1e-3
 200	        ), "Withdraw result is not equal to deposit-withdraw for correct withdraw"
-201	
+201
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1317,7 +1317,7 @@ Test results:
 235	        assert (
 236	            response.body is None
 237	        ), f"Withdraw result body not null for server code {OperationResponse.code_to_error_message(exception_code)}"
-238	
+238
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1353,7 +1353,7 @@ Test results:
 256	        assert (
 257	            response.body is None
 258	        ), "Response data body should be None when no dataSource initialized"
-259	
+259
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1361,7 +1361,7 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerlessAccountModuleData.py:279:8
-278	
+278
 279	        assert response is not None, "Response is null for correct getBalance"
 280	        assert (
 
@@ -1411,7 +1411,7 @@ Test results:
 289	        assert math.isclose(
 290	            response.body, init_balance, rel_tol=1e-3
 291	        ), "Response data is not equal to balance according to correct getBalance"
-292	
+292
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1447,7 +1447,7 @@ Test results:
 327	        assert (
 328	            response.body is None
 329	        ), f"Response data is not null for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})"
-330	
+330
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1490,7 +1490,7 @@ Test results:
 36	        assert (
 37	            account.active_session == session_id
 38	        ), "Active session incorrect after correct login"
-39	
+39
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1512,7 +1512,7 @@ Test results:
 69	        assert (
 70	            excinfo.value.response.code == exception_code
 71	        ), "Exception code is not relevant to server answer"
-72	
+72
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1534,7 +1534,7 @@ Test results:
 99	        assert (
 100	            a is not None
 101	        ), "Login - logout - login sequence needs to be succeed but it is not"
-102	
+102
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1556,7 +1556,7 @@ Test results:
 129	        assert (
 130	            exc.response.code == OperationResponse.ALREADY_LOGGED
 131	        ), "Logout failed after succeed local login"
-132	
+132
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1602,7 +1602,7 @@ Test results:
 165	        assert (
 166	            exc.response.code == OperationResponse.NOT_LOGGED
 167	        ), "server returned not logged logout causes non NOT LOGGER return code"
-168	
+168
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -1636,7 +1636,7 @@ Test results:
 188	        assert (
 189	            exc.response.code == OperationResponse.NOT_LOGGED
 190	        ), "not logged logout causes non NOT LOGGER return code"
-191	
+191
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1656,7 +1656,7 @@ Test results:
    Location: tests\ru\hse\client\TestServerlessClientIntegrationAuth.py:214:8
 213	        # assert
 214	        assert result is True, "Logout not succeed but it tends to be so"
-215	
+215
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1690,7 +1690,7 @@ Test results:
 250	        assert (
 251	            exc.response.code == exception_code
 252	        ), "Exception code is not relevant to server answer"
-253	
+253
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1753,7 +1753,7 @@ Test results:
    Location: tests\ru\hse\client\TestServerlessClientIntegrationData.py:41:8
 40	        # assert (сохраняем оригинальный текст)
 41	        assert start_balance == ret_balance, "Start balance not equal to expected one"
-42	
+42
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1787,7 +1787,7 @@ Test results:
 79	        assert (
 80	            exc.response.code == OperationResponse.NOT_LOGGED
 81	        ), "Exception code is not relevant to server answer during incorrect getBalance"
-82	
+82
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1821,7 +1821,7 @@ Test results:
 126	        assert (
 127	            exc.response.code == exception_code
 128	        ), f"Exception code is not relevant to server answer during exceptio({error_message}) on getBalance"
-129	
+129
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1843,7 +1843,7 @@ Test results:
 153	        assert (
 154	            ret_balance == delta_correct_deposit
 155	        ), "returned balance after correct deposit not equal to expected one"
-156	
+156
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1865,7 +1865,7 @@ Test results:
 184	        assert (
 185	            ret_balance == delta_correct_deposit
 186	        ), "getBalance after correct deposit not equal to expected one"
-187	
+187
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1899,7 +1899,7 @@ Test results:
 225	        assert (
 226	            exc.response.code == OperationResponse.NOT_LOGGED
 227	        ), "Exception code is not relevant to server answer for exception on incorrect deposit"
-228	
+228
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1921,7 +1921,7 @@ Test results:
 270	        assert (
 271	            start_balance == balance_after
 272	        ), "After not logged deposit balance was changed"
-273	
+273
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1943,7 +1943,7 @@ Test results:
 307	        assert (
 308	            exception_code == exc.response.code
 309	        ), "Exception code is not relevant to server answer"
-310	
+310
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -1965,7 +1965,7 @@ Test results:
 354	        assert (
 355	            start_balance == balance_after_deposit
 356	        ), "After unsucceed not logged deposit balance was changed"
-357	
+357
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2011,7 +2011,7 @@ Test results:
 390	        assert (
 391	            exception.response.body == initial_balance
 392	        ), "Response body does not contain initial balance for no-money call of withdraw"
-393	
+393
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2033,7 +2033,7 @@ Test results:
 422	        assert (
 423	            actual_balance == deposit_amount - withdraw_amount
 424	        ), "Incorrect balance after successful withdraw"
-425	
+425
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2055,7 +2055,7 @@ Test results:
 459	        assert ret_balance == (
 460	            delta_deposit - delta_withdraw
 461	        ), "getBalance after correct withdraw not equal to expected one"
-462	
+462
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2089,7 +2089,7 @@ Test results:
 497	        assert (
 498	            exc.response.code == OperationResponse.NOT_LOGGED
 499	        ), 'Exception code is not relevant to server answer after exception("+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+") for withdraw'
-500	
+500
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2111,7 +2111,7 @@ Test results:
 540	        assert (
 541	            balance_after == start_balance
 542	        ), "After not logged withdraw balance was changed"
-543	
+543
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2145,7 +2145,7 @@ Test results:
 581	        assert (
 582	            exc.response.code == exception_code
 583	        ), f"Exception code is not relevant to server answer for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})"
-584	
+584
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2176,7 +2176,7 @@ Test results:
    Location: tests\ru\hse\client\test_analyzer_regressions.py:1:0
 1	from subprocess import CompletedProcess
 2	from unittest.mock import Mock, patch
-3	
+3
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -2186,7 +2186,7 @@ Test results:
    Location: tests\ru\hse\client\test_analyzer_regressions.py:54:4
 53	    )
 54	    assert response.code == OperationResponse.SUCCEED
-55	
+55
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'sample'
@@ -2216,7 +2216,7 @@ Test results:
    Location: tests\ru\hse\client\test_analyzer_regressions.py:61:4
 60	        response = client.get_balance("demo", 7)
 61	    assert response.code == OperationResponse.CONNECTION_ERROR
-62	
+62
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -2276,7 +2276,7 @@ Test results:
    Location: tests\ru\hse\client\test_analyzer_regressions.py:81:12
 80	            assert call.kwargs["timeout"] == 5
 81	            assert not call.kwargs.get("shell")
-82	
+82
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -2322,7 +2322,7 @@ Test results:
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 1387
+	Total lines of code: 1385
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
